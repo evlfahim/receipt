@@ -33,7 +33,7 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 4. Implement git diff capture: list changed files and a short summary per session
 - [x] 5. Implement test-runner capture: run tests, parse pass/fail, attach result to the receipt
 - [x] 6. Implement cost/token capture: read token usage or a manual cost entry and store per session
-- [ ] 7. Build the HTML renderer: one self-contained page with prompt, tool calls, files, tests, cost
+- [x] 7. Build the HTML renderer: one self-contained page with prompt, tool calls, files, tests, cost
 - [ ] 8. Add Markdown export alongside HTML
 - [ ] 9. Add a history view: list past receipts and open one
 - [ ] 10. Write CLI commands: record, render, list, export
