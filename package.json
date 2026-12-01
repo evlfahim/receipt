@@ -1,0 +1,21 @@
+{
+  "name": "receipt",
+  "version": "0.1.0",
+  "description": "Local-first receipt for AI/agent work",
+  "type": "module",
+  "main": "dist/core/index.js",
+  "bin": {
+    "receipt": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.0.0"
+  }
+}
