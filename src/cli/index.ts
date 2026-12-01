@@ -6,6 +6,7 @@ import { captureCost, totalCost } from '../core/cost.js';
 import { readSessions } from '../core/store.js';
 import { renderHtml } from '../core/render.js';
 import { renderMarkdown } from '../core/markdown.js';
+import { listHistory, findSession } from '../core/history.js';
 import { writeFileSync } from 'node:fs';
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | string[]> } {
@@ -37,6 +38,8 @@ Commands:
   test [--cwd dir] [--command cmd]   run tests and print the result
   cost [--cwd dir]   show cost/token totals for recorded sessions
   total [--cwd dir]   alias for cost
+  list [--tag t] [--query q] [--limit n] [--cwd dir]   list past receipts
+  open [--id id] [--cwd dir]   open a receipt (prints HTML to stdout)
   render [--id id] [--cwd dir] [--format html|md] [--out file]   render a receipt
   export [--id id] [--cwd dir] [--format html|md] [--out file]   alias for render`);
   process.exit(2);
@@ -122,6 +125,29 @@ if (cmd === 'record') {
   console.log(`sessions: ${t.sessions}`);
   console.log(`tokens in: ${t.tokensIn}  out: ${t.tokensOut}`);
   console.log(`total cost: ${t.currency} ${t.costUsd.toFixed(4)}`);
+} else if (cmd === 'list') {
+  const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const entries = listHistory(cwd, {
+    tag: flags.tag as string | undefined,
+    query: flags.query as string | undefined,
+    limit: flags.limit !== undefined ? Number(flags.limit) : undefined,
+  });
+  if (!entries.length) { console.log('no receipts found'); process.exit(0); }
+  for (const e of entries) {
+    const when = e.startedAt.replace('T', ' ').slice(0, 19);
+    const tests = e.testsStatus === 'none' ? '-' : e.testsStatus;
+    const cost = e.costUsd !== undefined ? ` $${e.costUsd.toFixed(4)}` : '';
+    const tags = e.tags.length ? ` [${e.tags.join(',')}]` : '';
+    console.log(`${e.id}  ${when}  ${tests.padEnd(7)} ${String(e.files).padStart(3)} files${cost}${tags}`);
+    console.log(`  ${e.prompt.slice(0, 120)}`);
+  }
+} else if (cmd === 'open') {
+  const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const id = flags.id as string | undefined;
+  const sessions = readSessions(cwd);
+  const session = id ? sessions.find((x) => x.id === id) : sessions[sessions.length - 1];
+  if (!session) { console.error(id ? `session not found: ${id}` : 'no sessions recorded'); process.exit(1); }
+  process.stdout.write(renderHtml(session));
 } else if (cmd === 'render' || cmd === 'export') {
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
   const sessions = readSessions(cwd);
