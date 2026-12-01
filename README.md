@@ -35,6 +35,7 @@ Flags:
 - `--capture-git` — capture changed files and a short summary from the current repo
 - `--capture-tests` — run the test runner and attach the result (`--test-command` to override)
 - `--capture-cost` — attach cost/token usage (`--tokens-in`, `--tokens-out`, `--cost-usd`, `--usage-file`, `--rate-in-per-mtok`, `--rate-out-per-mtok`)
+  - Cost flags (`--tokens-in`, `--tokens-out`, `--cost-usd`, `--usage-file`, `--rate-in-per-mtok`, `--rate-out-per-mtok`) are only attached when `--capture-cost` is passed; passing them without the flag prints a note and leaves cost unset.
 - `--cwd` — repo directory (defaults to cwd)
 
 ### Inspect

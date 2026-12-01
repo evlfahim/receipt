@@ -52,7 +52,13 @@ if (cmd === 'record') {
   if (!prompt) usage();
   const tags = flags.tag === undefined ? undefined : Array.isArray(flags.tag) ? flags.tag : [flags.tag as string];
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
-  const cost = captureCost({
+  const captureCostFlag = flags['capture-cost'] !== undefined;
+  const costFlags = ['usage-file', 'tokens-in', 'tokens-out', 'cost-usd', 'rate-in-per-mtok', 'rate-out-per-mtok'];
+  const hasCostFlags = costFlags.some((k) => flags[k] !== undefined);
+  if (hasCostFlags && !captureCostFlag) {
+    console.error('note: cost flags given without --capture-cost; cost will not be attached (add --capture-cost)');
+  }
+  const cost = captureCostFlag ? captureCost({
     cwd,
     usageFile: flags['usage-file'] as string | undefined,
     tokensIn: flags['tokens-in'] !== undefined ? Number(flags['tokens-in']) : undefined,
@@ -60,7 +66,7 @@ if (cmd === 'record') {
     costUsd: flags['cost-usd'] !== undefined ? Number(flags['cost-usd']) : undefined,
     rateInPerMTok: flags['rate-in-per-mtok'] !== undefined ? Number(flags['rate-in-per-mtok']) : undefined,
     rateOutPerMTok: flags['rate-out-per-mtok'] !== undefined ? Number(flags['rate-out-per-mtok']) : undefined,
-  });
+  }) : undefined;
   const session = recordSession({
     prompt,
     cwd,
@@ -77,18 +83,9 @@ if (cmd === 'record') {
     if (tr.status === 'unknown' && tr.output) console.error(`  ${tr.output}`);
     if (tr.status !== 'pass') exitCode = 1;
   }
-  if (flags['capture-cost'] !== undefined) {
-    const c = captureCost({
-      cwd,
-      usageFile: flags['usage-file'] as string | undefined,
-      tokensIn: flags['tokens-in'] !== undefined ? Number(flags['tokens-in']) : undefined,
-      tokensOut: flags['tokens-out'] !== undefined ? Number(flags['tokens-out']) : undefined,
-      costUsd: flags['cost-usd'] !== undefined ? Number(flags['cost-usd']) : undefined,
-      rateInPerMTok: flags['rate-in-per-mtok'] !== undefined ? Number(flags['rate-in-per-mtok']) : undefined,
-      rateOutPerMTok: flags['rate-out-per-mtok'] !== undefined ? Number(flags['rate-out-per-mtok']) : undefined,
-    });
-    const updated = updateSession(session.id, { cost: c }, cwd);
-    console.log(`recorded session ${updated?.id ?? session.id} (cost: ${c.source}${c.costUsd !== undefined ? `, $${c.costUsd.toFixed(4)}` : ''}${c.tokensIn !== undefined ? `, ${c.tokensIn} in` : ''}${c.tokensOut !== undefined ? `, ${c.tokensOut} out` : ''})`);
+  if (captureCostFlag && cost) {
+    const c = cost;
+    console.log(`recorded session ${session.id} (cost: ${c.source}${c.costUsd !== undefined ? `, $${c.costUsd.toFixed(4)}` : ''}${c.tokensIn !== undefined ? `, ${c.tokensIn} in` : ''}${c.tokensOut !== undefined ? `, ${c.tokensOut} out` : ''})`);
     printed = true;
   }
   printed = printed || flags['capture-tests'] !== undefined || flags['capture-cost'] !== undefined;
