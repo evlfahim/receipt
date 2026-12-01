@@ -46,4 +46,4 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 17. Make markdown timestamp formatting deterministic (ISO UTC) to match the HTML renderer
 - [x] 18. Give `receipt test`/`record --capture-tests` a clear 'no test runner / not an npm project' message and non-zero exit on failure
 - [x] 19. Make `--capture-cost` actually gate cost capture (or fix the README) so flags behave as documented
-- [ ] 20. Add helpful hints to empty-state errors (e.g. 'run receipt record') and handle non-git record gracefully
+- [x] 20. Add helpful hints to empty-state errors (e.g. 'run receipt record') and handle non-git record gracefully
