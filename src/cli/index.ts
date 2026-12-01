@@ -91,11 +91,15 @@ if (cmd === 'record') {
   printed = printed || flags['capture-tests'] !== undefined || flags['capture-cost'] !== undefined;
   if (flags['capture-git'] !== undefined) {
     const diff = captureGitDiff(cwd);
-    session.files = diff.files;
-    if (!session.summary && diff.summary) session.summary = diff.summary;
-    const updated = updateSession(session.id, { files: diff.files, summary: session.summary ?? diff.summary }, cwd);
-    if (!printed) console.log(`recorded session ${updated?.id ?? session.id} (${diff.files.length} files: ${diff.summary})`);
-    printed = true;
+    if (!diff.isRepo) {
+      console.error('note: not a git repository — skipping git capture (run inside a git repo or omit --capture-git)');
+    } else {
+      session.files = diff.files;
+      if (!session.summary && diff.summary) session.summary = diff.summary;
+      const updated = updateSession(session.id, { files: diff.files, summary: session.summary ?? diff.summary }, cwd);
+      if (!printed) console.log(`recorded session ${updated?.id ?? session.id} (${diff.files.length} files: ${diff.summary})`);
+      printed = true;
+    }
   }
   if (!printed) console.log(`recorded session ${session.id}`);
   if (exitCode) process.exit(exitCode);
@@ -112,7 +116,7 @@ if (cmd === 'record') {
 } else if (cmd === 'diff') {
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
   const diff = captureGitDiff(cwd);
-  if (!diff.isRepo) { console.log('not a git repository'); process.exit(1); }
+  if (!diff.isRepo) { console.error('not a git repository — run `receipt record` inside a git repo, or cd into one'); process.exit(1); }
   console.log(diff.summary);
   for (const f of diff.files) {
     const nums = (f.additions !== undefined || f.deletions !== undefined) ? ` (+${f.additions ?? 0}/-${f.deletions ?? 0})` : '';
@@ -132,7 +136,7 @@ if (cmd === 'record') {
     query: flags.query as string | undefined,
     limit: flags.limit !== undefined ? Number(flags.limit) : undefined,
   });
-  if (!entries.length) { console.log('no receipts found'); process.exit(0); }
+  if (!entries.length) { console.log('no receipts found — run `receipt record --prompt "..."` to create one'); process.exit(0); }
   for (const e of entries) {
     const when = e.startedAt.replace('T', ' ').slice(0, 19);
     const tests = e.testsStatus === 'none' ? '-' : e.testsStatus;
@@ -146,14 +150,22 @@ if (cmd === 'record') {
   const id = flags.id as string | undefined;
   const sessions = readSessions(cwd);
   const session = id ? sessions.find((x) => x.id === id) : sessions[sessions.length - 1];
-  if (!session) { console.error(id ? `session not found: ${id}` : 'no sessions recorded'); process.exit(1); }
+  if (!session) {
+    if (id) console.error(`session not found: ${id} — run \`receipt list\` to see available sessions`);
+    else console.error('no sessions recorded — run \`receipt record --prompt "..."\` to create one');
+    process.exit(1);
+  }
   process.stdout.write(renderHtml(session));
 } else if (cmd === 'render' || cmd === 'export') {
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
   const sessions = readSessions(cwd);
   const id = flags.id as string | undefined;
   const session = id ? sessions.find((x) => x.id === id) : sessions[sessions.length - 1];
-  if (!session) { console.error(id ? `session not found: ${id}` : 'no sessions recorded'); process.exit(1); }
+  if (!session) {
+    if (id) console.error(`session not found: ${id} — run \`receipt list\` to see available sessions`);
+    else console.error('no sessions recorded — run \`receipt record --prompt "..."\` to create one');
+    process.exit(1);
+  }
   const format = (flags.format as string | undefined) ?? 'html';
   const out = flags.out as string | undefined;
   const content = format === 'md' || format === 'markdown' ? renderMarkdown(session) : renderHtml(session);
