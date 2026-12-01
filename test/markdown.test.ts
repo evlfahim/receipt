@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { renderMarkdown } from '../src/core/markdown.js';
-import { createSession } from '../src/core/model.js';
+import { renderMarkdown } from 'receipt-core';
+import { createSession } from 'receipt-core';
 
 const session = createSession({
   id: 'test-1',

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import {
   validateSession, validateReceipt, createSession, createReceipt, ValidationError,
   recordSession, readSessions, updateSession, renderHtml, escapeHtml,
-} from '../src/core/index.js';
+} from 'receipt-core';
 
 const base = {
   id: 's1',

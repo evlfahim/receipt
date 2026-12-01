@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { renderHtml, escapeHtml } from '../src/core/render.js';
-import { createSession, createReceipt } from '../src/core/model.js';
+import { renderHtml, escapeHtml } from 'receipt-core';
+import { createSession, createReceipt } from 'receipt-core';
 
 describe('escapeHtml', () => {
   it('escapes markup', () => {

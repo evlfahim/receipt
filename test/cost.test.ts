@@ -2,8 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { captureCost, readUsageFile, totalCost, usageFilePath } from '../src/core/cost.js';
-import { createSession } from '../src/core/model.js';
+import { captureCost, readUsageFile, totalCost, usageFilePath } from 'receipt-core';
+import { createSession } from 'receipt-core';
 
 let dir: string;
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'receipt-cost-')); });

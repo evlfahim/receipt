@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { recordSession, readSessions, storePath } from '../src/core/store.js';
+import { recordSession, readSessions, storePath } from 'receipt-core';
 
 let dir: string;
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'receipt-store-')); });

@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { renderHtml } from '../src/core/render.js';
-import { validateReceipt } from '../src/core/model.js';
+import { renderHtml } from 'receipt-core';
+import { validateReceipt } from 'receipt-core';
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/sample-session.json', import.meta.url));
 const GOLDEN = fileURLToPath(new URL('./fixtures/sample-session.golden.html', import.meta.url));

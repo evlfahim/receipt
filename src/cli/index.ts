@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-import { recordSession, updateSession } from '../core/store.js';
-import { captureGitDiff } from '../core/git.js';
-import { runTests } from '../core/tests.js';
-import { captureCost, totalCost } from '../core/cost.js';
-import { readSessions } from '../core/store.js';
-import { renderHtml } from '../core/render.js';
-import { renderMarkdown } from '../core/markdown.js';
-import { listHistory, findSession } from '../core/history.js';
+import { recordSession, updateSession, readSessions } from 'receipt-core';
+import { captureGitDiff } from 'receipt-core';
+import { runTests } from 'receipt-core';
+import { captureCost, totalCost } from 'receipt-core';
+import { renderHtml } from 'receipt-core';
+import { renderMarkdown } from 'receipt-core';
+import { listHistory, findSession } from 'receipt-core';
 import { writeFileSync } from 'node:fs';
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | string[]> } {

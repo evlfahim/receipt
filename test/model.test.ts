@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createSession, createReceipt, validateSession, validateReceipt, ValidationError, RECEIPT_SCHEMA } from '../src/core/index.js';
+import { createSession, createReceipt, validateSession, validateReceipt, ValidationError, RECEIPT_SCHEMA } from 'receipt-core';
 
 const validSession = {
   id: 's1',

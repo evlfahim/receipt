@@ -2,8 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { recordSession } from '../src/core/store.js';
-import { listHistory, toHistoryEntry, findSession } from '../src/core/history.js';
+import { recordSession } from 'receipt-core';
+import { listHistory, toHistoryEntry, findSession } from 'receipt-core';
 
 let dir: string;
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'receipt-hist-')); });

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { captureGitDiff, isGitRepo } from '../src/core/git.js';
+import { captureGitDiff, isGitRepo } from 'receipt-core';
 
 let dir: string;
 function git(args: string[]) { execFileSync('git', args, { cwd: dir, stdio: 'ignore' }); }

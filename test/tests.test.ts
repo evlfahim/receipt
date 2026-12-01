@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseTestOutput, runTests } from '../src/core/tests.js';
+import { parseTestOutput, runTests } from 'receipt-core';
 
 describe('parseTestOutput', () => {
   it('parses vitest-style summary', () => {
