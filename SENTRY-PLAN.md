@@ -36,7 +36,7 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 7. Build the HTML renderer: one self-contained page with prompt, tool calls, files, tests, cost
 - [x] 8. Add Markdown export alongside HTML
 - [x] 9. Add a history view: list past receipts and open one
-- [ ] 10. Write CLI commands: record, render, list, export
+- [x] 10. Write CLI commands: record, render, list, export
 - [ ] 11. Add unit tests for the model, recorder, and renderer
 - [ ] 12. Add a sample fixture session and a golden-file test for the HTML output
 - [ ] 13. Extract core into a standalone package (receipt-core) with the CLI as a thin wrapper
