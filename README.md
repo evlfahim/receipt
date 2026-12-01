@@ -1,8 +1,29 @@
 # Receipt
 
-Local-first receipt for AI/agent work: one exportable page capturing the prompt, tool calls, files changed, tests run and cost — so you see what changed and why instead of scrolling a chat log.
+A local-first receipt for AI/agent work: one exportable page capturing the prompt, tool calls, files changed, tests run and cost — so you see what changed and why instead of scrolling a chat log.
 
 No accounts, no paid services. Sessions are stored locally as JSONL in `.receipt/sessions.jsonl` inside the repo you work in.
+
+## Why it's better
+
+| Tool | Shows | Misses |
+| --- | --- | --- |
+| Chat logs | The conversation | The diff, test results, spend |
+| Agentlas-OS | A heavyweight OS/runtime | A single-session artifact |
+| lcc | What was cut from context | The whole session |
+| unprice / signet | Spend only | Files and tests |
+| **Receipt** | Prompt + tool calls + files + tests + cost, in one page | — |
+
+## Features
+
+- One-page HTML receipt per agent session: prompt, tool calls, files changed, tests, cost
+- Local-first: JSONL storage in the repo, no accounts or paid services
+- Export as self-contained HTML (inline CSS, no external assets) and Markdown
+- Cost and token tracking per session with a running total
+- Diff summary and test-result badges pulled from git and the test runner
+- CLI to record a session and render the receipt
+- Searchable history of past receipts
+- VS Code extension wrapping the same core (webview showing the receipt)
 
 ## Install / build
 
@@ -35,7 +56,7 @@ Flags:
 - `--capture-git` — capture changed files and a short summary from the current repo
 - `--capture-tests` — run the test runner and attach the result (`--test-command` to override)
 - `--capture-cost` — attach cost/token usage (`--tokens-in`, `--tokens-out`, `--cost-usd`, `--usage-file`, `--rate-in-per-mtok`, `--rate-out-per-mtok`)
-  - Cost flags (`--tokens-in`, `--tokens-out`, `--cost-usd`, `--usage-file`, `--rate-in-per-mtok`, `--rate-out-per-mtok`) are only attached when `--capture-cost` is passed; passing them without the flag prints a note and leaves cost unset.
+  - Cost flags are only attached when `--capture-cost` is passed; passing them without the flag prints a note and leaves cost unset.
 - `--cwd` — repo directory (defaults to cwd)
 
 ### Inspect
@@ -75,16 +96,20 @@ The extension lives in `extensions/receipt-vscode` and wraps the same `receipt-c
 
 The core logic (model, recorder, git/test/cost capture, renderer) is a standalone npm package (`packages/receipt-core`, published as `receipt-core`), so the CLI and the extension share one implementation and the core works without VS Code.
 
-## Development
+## Tests
 
 ```sh
 npm test          # vitest (builds receipt-core first)
 npm run typecheck # tsc --noEmit across core + CLI
 ```
 
-Layout:
+## Layout
 
 - `packages/receipt-core` — standalone core library (model, store, git, tests, cost, history, render, markdown)
 - `src/cli` — CLI entry point (thin wrapper over receipt-core)
 - `extensions/receipt-vscode` — VS Code extension (webview wrapper)
 - `test` — unit, golden-file and CLI end-to-end tests
+
+## License
+
+MIT
