@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { recordSession } from '../core/store.js';
+import { recordSession, updateSession } from '../core/store.js';
+import { captureGitDiff } from '../core/git.js';
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | string[]> } {
   const [cmd = '', ...rest] = argv;
@@ -23,11 +24,12 @@ function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string 
 }
 
 function usage(): never {
-  console.error('Usage: receipt <command> [options]\nCommands:\n  record --prompt "..." [--summary s] [--tag t]... [--cost-usd n] [--tokens-in n] [--tokens-out n] [--cwd dir]');
+  console.error('Usage: receipt <command> [options]\nCommands:\n  record --prompt "..." [--summary s] [--tag t]... [--cost-usd n] [--tokens-in n] [--tokens-out n] [--capture-git] [--cwd dir]\n  diff [--cwd dir]   show changed files and summary for the current repo');
   process.exit(2);
 }
 
 const { cmd, flags } = parseArgs(process.argv.slice(2));
+void 0;
 
 if (cmd === 'record') {
   const prompt = flags.prompt as string | undefined;
@@ -45,7 +47,24 @@ if (cmd === 'record') {
     tags,
     cost: cost as never,
   });
-  console.log(`recorded session ${session.id}`);
+  if (flags['capture-git'] !== undefined) {
+    const diff = captureGitDiff(cwd);
+    session.files = diff.files;
+    if (!session.summary && diff.summary) session.summary = diff.summary;
+    const updated = updateSession(session.id, { files: diff.files, summary: session.summary ?? diff.summary }, cwd);
+    console.log(`recorded session ${updated?.id ?? session.id} (${diff.files.length} files: ${diff.summary})`);
+  } else {
+    console.log(`recorded session ${session.id}`);
+  }
+} else if (cmd === 'diff') {
+  const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const diff = captureGitDiff(cwd);
+  if (!diff.isRepo) { console.log('not a git repository'); process.exit(1); }
+  console.log(diff.summary);
+  for (const f of diff.files) {
+    const nums = (f.additions !== undefined || f.deletions !== undefined) ? ` (+${f.additions ?? 0}/-${f.deletions ?? 0})` : '';
+    console.log(`  ${f.status.padEnd(10)} ${f.path}${nums}`);
+  }
 } else if (cmd === 'help' || cmd === '--help' || cmd === '-h' || cmd === '') {
   usage();
 } else {
