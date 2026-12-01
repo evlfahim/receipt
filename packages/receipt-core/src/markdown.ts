@@ -5,7 +5,7 @@ function fmtTime(iso?: string): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  return d.toLocaleString();
+  return d.toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
 }
 
 function fmtDuration(ms?: number): string {
@@ -71,7 +71,7 @@ ${s.summary ? `\n> ${s.summary}\n` : ''}
 
 | Cost | Tokens in | Tokens out | Source |
 | --- | --- | --- | --- |
-| ${s.cost.costUsd !== undefined ? `${s.cost.currency ?? 'USD'} $${s.cost.costUsd.toFixed(4)}` : '—'} | ${s.cost.tokensIn !== undefined ? s.cost.tokensIn.toLocaleString() : '—'} | ${s.cost.tokensOut !== undefined ? s.cost.tokensOut.toLocaleString() : '—'} | ${s.cost.source} |
+| ${s.cost.costUsd !== undefined ? `${s.cost.currency ?? 'USD'} $${s.cost.costUsd.toFixed(4)}` : '—'} | ${s.cost.tokensIn !== undefined ? String(s.cost.tokensIn) : '—'} | ${s.cost.tokensOut !== undefined ? String(s.cost.tokensOut) : '—'} | ${s.cost.source} |
 
 ## Files changed (${s.files.length})
 
