@@ -1,0 +1,1 @@
+- 2026-12-01 05:57 Step 1 done: Scaffolded Receipt: npm package (type: module), TypeScript (NodeNext, strict), vitest, src/core + src/cli layout, smoke test passing, CLI stub runs, README added, committed.
