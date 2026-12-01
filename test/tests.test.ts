@@ -32,3 +32,15 @@ describe('runTests', () => {
     expect(r.failed).toBe(1);
   });
 });
+
+describe('runTests no-runner handling', () => {
+  it('returns unknown with clear message when no package.json', () => {
+    const r = runTests({ cwd: '/tmp/receipt-nonexistent-dir-xyz' });
+    expect(r.status).toBe('unknown');
+    expect(r.output).toMatch(/no package\.json/);
+  });
+  it('still runs custom command without package.json', () => {
+    const r = runTests({ cwd: '/tmp', command: 'node -e "console.log(\'Tests  1 passed (1)\')"' });
+    expect(r.status).toBe('pass');
+  });
+});

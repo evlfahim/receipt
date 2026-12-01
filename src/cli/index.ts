@@ -69,10 +69,13 @@ if (cmd === 'record') {
     cost: cost as never,
   });
   let printed = false;
+  let exitCode = 0;
   if (flags['capture-tests'] !== undefined) {
     const tr = runTests({ cwd, command: flags['test-command'] as string | undefined });
     const updated = updateSession(session.id, { tests: [tr] }, cwd);
     console.log(`recorded session ${updated?.id ?? session.id} (tests: ${tr.status}${tr.passed !== undefined ? `, ${tr.passed} passed` : ''}${tr.failed ? `, ${tr.failed} failed` : ''})`);
+    if (tr.status === 'unknown' && tr.output) console.error(`  ${tr.output}`);
+    if (tr.status !== 'pass') exitCode = 1;
   }
   if (flags['capture-cost'] !== undefined) {
     const c = captureCost({
@@ -98,6 +101,7 @@ if (cmd === 'record') {
     printed = true;
   }
   if (!printed) console.log(`recorded session ${session.id}`);
+  if (exitCode) process.exit(exitCode);
 } else if (cmd === 'test') {
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
   const tr = runTests({ cwd, command: flags.command as string | undefined });
@@ -107,7 +111,7 @@ if (cmd === 'record') {
   if (tr.skipped !== undefined) console.log(`  skipped: ${tr.skipped}`);
   console.log(`  duration: ${tr.durationMs}ms`);
   if (tr.output) console.log('--- output tail ---\n' + tr.output);
-  if (tr.status === 'fail') process.exit(1);
+  if (tr.status !== 'pass') process.exit(1);
 } else if (cmd === 'diff') {
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
   const diff = captureGitDiff(cwd);
