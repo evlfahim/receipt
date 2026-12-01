@@ -1,9 +1,10 @@
 import * as vscode from 'vscode';
+import type { HistoryEntry, Session } from 'receipt-core';
 
 interface ReceiptCore {
-  listHistory(cwd: string, opts?: { limit?: number }): Array<{ id: string; startedAt: string; prompt: string }>;
-  findSession(cwd: string, id: string): unknown;
-  renderHtml(input: unknown): string;
+  listHistory(cwd: string, opts?: { limit?: number; tag?: string; query?: string }): HistoryEntry[];
+  findSession(cwd: string, id: string): Session | null;
+  renderHtml(input: Session | unknown): string;
 }
 
 async function loadCore(): Promise<ReceiptCore> {
