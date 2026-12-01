@@ -43,7 +43,7 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 14. Scaffold the VS Code extension: package.json, webview panel, command to render current session
 - [x] 15. Wire the extension to the core package and verify it renders a receipt in VS Code
 - [x] 16. Write the README: how to run the CLI, how to export, and how to turn it into a VS Code plugin
-- [ ] 17. Make markdown timestamp formatting deterministic (ISO UTC) to match the HTML renderer
+- [x] 17. Make markdown timestamp formatting deterministic (ISO UTC) to match the HTML renderer
 - [ ] 18. Give `receipt test`/`record --capture-tests` a clear 'no test runner / not an npm project' message and non-zero exit on failure
 - [ ] 19. Make `--capture-cost` actually gate cost capture (or fix the README) so flags behave as documented
 - [ ] 20. Add helpful hints to empty-state errors (e.g. 'run receipt record') and handle non-git record gracefully
