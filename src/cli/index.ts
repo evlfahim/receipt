@@ -2,6 +2,8 @@
 import { recordSession, updateSession } from '../core/store.js';
 import { captureGitDiff } from '../core/git.js';
 import { runTests } from '../core/tests.js';
+import { captureCost, totalCost } from '../core/cost.js';
+import { readSessions } from '../core/store.js';
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | string[]> } {
   const [cmd = '', ...rest] = argv;
@@ -25,7 +27,13 @@ function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string 
 }
 
 function usage(): never {
-  console.error('Usage: receipt <command> [options]\nCommands:\n  record --prompt "..." [--summary s] [--tag t]... [--cost-usd n] [--tokens-in n] [--tokens-out n] [--capture-git] [--capture-tests] [--test-command cmd] [--cwd dir]\n  diff [--cwd dir]   show changed files and summary for the current repo\n  test [--cwd dir] [--command cmd]   run tests and print the result');
+  console.error(`Usage: receipt <command> [options]
+Commands:
+  record --prompt "..." [--summary s] [--tag t]... [--cost-usd n] [--tokens-in n] [--tokens-out n] [--capture-git] [--capture-tests] [--test-command cmd] [--capture-cost] [--usage-file path] [--rate-in-per-mtok n] [--rate-out-per-mtok n] [--cwd dir]
+  diff [--cwd dir]   show changed files and summary for the current repo
+  test [--cwd dir] [--command cmd]   run tests and print the result
+  cost [--cwd dir]   show cost/token totals for recorded sessions
+  total [--cwd dir]   alias for cost`);
   process.exit(2);
 }
 
@@ -36,11 +44,16 @@ if (cmd === 'record') {
   const prompt = flags.prompt as string | undefined;
   if (!prompt) usage();
   const tags = flags.tag === undefined ? undefined : Array.isArray(flags.tag) ? flags.tag : [flags.tag as string];
-  const cost: Record<string, unknown> = { source: 'unknown' };
-  if (flags['cost-usd'] !== undefined) { cost.costUsd = Number(flags['cost-usd']); cost.source = 'manual'; }
-  if (flags['tokens-in'] !== undefined) { cost.tokensIn = Number(flags['tokens-in']); cost.source = 'usage'; }
-  if (flags['tokens-out'] !== undefined) { cost.tokensOut = Number(flags['tokens-out']); cost.source = 'usage'; }
   const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const cost = captureCost({
+    cwd,
+    usageFile: flags['usage-file'] as string | undefined,
+    tokensIn: flags['tokens-in'] !== undefined ? Number(flags['tokens-in']) : undefined,
+    tokensOut: flags['tokens-out'] !== undefined ? Number(flags['tokens-out']) : undefined,
+    costUsd: flags['cost-usd'] !== undefined ? Number(flags['cost-usd']) : undefined,
+    rateInPerMTok: flags['rate-in-per-mtok'] !== undefined ? Number(flags['rate-in-per-mtok']) : undefined,
+    rateOutPerMTok: flags['rate-out-per-mtok'] !== undefined ? Number(flags['rate-out-per-mtok']) : undefined,
+  });
   const session = recordSession({
     prompt,
     cwd,
@@ -48,12 +61,27 @@ if (cmd === 'record') {
     tags,
     cost: cost as never,
   });
+  let printed = false;
   if (flags['capture-tests'] !== undefined) {
     const tr = runTests({ cwd, command: flags['test-command'] as string | undefined });
     const updated = updateSession(session.id, { tests: [tr] }, cwd);
     console.log(`recorded session ${updated?.id ?? session.id} (tests: ${tr.status}${tr.passed !== undefined ? `, ${tr.passed} passed` : ''}${tr.failed ? `, ${tr.failed} failed` : ''})`);
   }
-  let printed = flags['capture-tests'] !== undefined;
+  if (flags['capture-cost'] !== undefined) {
+    const c = captureCost({
+      cwd,
+      usageFile: flags['usage-file'] as string | undefined,
+      tokensIn: flags['tokens-in'] !== undefined ? Number(flags['tokens-in']) : undefined,
+      tokensOut: flags['tokens-out'] !== undefined ? Number(flags['tokens-out']) : undefined,
+      costUsd: flags['cost-usd'] !== undefined ? Number(flags['cost-usd']) : undefined,
+      rateInPerMTok: flags['rate-in-per-mtok'] !== undefined ? Number(flags['rate-in-per-mtok']) : undefined,
+      rateOutPerMTok: flags['rate-out-per-mtok'] !== undefined ? Number(flags['rate-out-per-mtok']) : undefined,
+    });
+    const updated = updateSession(session.id, { cost: c }, cwd);
+    console.log(`recorded session ${updated?.id ?? session.id} (cost: ${c.source}${c.costUsd !== undefined ? `, $${c.costUsd.toFixed(4)}` : ''}${c.tokensIn !== undefined ? `, ${c.tokensIn} in` : ''}${c.tokensOut !== undefined ? `, ${c.tokensOut} out` : ''})`);
+    printed = true;
+  }
+  printed = printed || flags['capture-tests'] !== undefined || flags['capture-cost'] !== undefined;
   if (flags['capture-git'] !== undefined) {
     const diff = captureGitDiff(cwd);
     session.files = diff.files;
@@ -82,6 +110,13 @@ if (cmd === 'record') {
     const nums = (f.additions !== undefined || f.deletions !== undefined) ? ` (+${f.additions ?? 0}/-${f.deletions ?? 0})` : '';
     console.log(`  ${f.status.padEnd(10)} ${f.path}${nums}`);
   }
+} else if (cmd === 'cost' || cmd === 'total') {
+  const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const sessions = readSessions(cwd);
+  const t = totalCost(sessions);
+  console.log(`sessions: ${t.sessions}`);
+  console.log(`tokens in: ${t.tokensIn}  out: ${t.tokensOut}`);
+  console.log(`total cost: ${t.currency} ${t.costUsd.toFixed(4)}`);
 } else if (cmd === 'help' || cmd === '--help' || cmd === '-h' || cmd === '') {
   usage();
 } else {

@@ -2,3 +2,4 @@ export * from './model.js';
 export * from './store.js';
 export * from './git.js';
 export * from './tests.js';
+export * from './cost.js';
