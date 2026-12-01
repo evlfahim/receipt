@@ -4,6 +4,9 @@ import { captureGitDiff } from '../core/git.js';
 import { runTests } from '../core/tests.js';
 import { captureCost, totalCost } from '../core/cost.js';
 import { readSessions } from '../core/store.js';
+import { renderHtml } from '../core/render.js';
+import { renderMarkdown } from '../core/markdown.js';
+import { writeFileSync } from 'node:fs';
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | string[]> } {
   const [cmd = '', ...rest] = argv;
@@ -33,7 +36,9 @@ Commands:
   diff [--cwd dir]   show changed files and summary for the current repo
   test [--cwd dir] [--command cmd]   run tests and print the result
   cost [--cwd dir]   show cost/token totals for recorded sessions
-  total [--cwd dir]   alias for cost`);
+  total [--cwd dir]   alias for cost
+  render [--id id] [--cwd dir] [--format html|md] [--out file]   render a receipt
+  export [--id id] [--cwd dir] [--format html|md] [--out file]   alias for render`);
   process.exit(2);
 }
 
@@ -117,6 +122,17 @@ if (cmd === 'record') {
   console.log(`sessions: ${t.sessions}`);
   console.log(`tokens in: ${t.tokensIn}  out: ${t.tokensOut}`);
   console.log(`total cost: ${t.currency} ${t.costUsd.toFixed(4)}`);
+} else if (cmd === 'render' || cmd === 'export') {
+  const cwd = (flags.cwd as string | undefined) ?? process.cwd();
+  const sessions = readSessions(cwd);
+  const id = flags.id as string | undefined;
+  const session = id ? sessions.find((x) => x.id === id) : sessions[sessions.length - 1];
+  if (!session) { console.error(id ? `session not found: ${id}` : 'no sessions recorded'); process.exit(1); }
+  const format = (flags.format as string | undefined) ?? 'html';
+  const out = flags.out as string | undefined;
+  const content = format === 'md' || format === 'markdown' ? renderMarkdown(session) : renderHtml(session);
+  if (out) { writeFileSync(out, content, 'utf8'); console.log(`wrote ${out}`); }
+  else process.stdout.write(content);
 } else if (cmd === 'help' || cmd === '--help' || cmd === '-h' || cmd === '') {
   usage();
 } else {
