@@ -40,6 +40,6 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 11. Add unit tests for the model, recorder, and renderer
 - [x] 12. Add a sample fixture session and a golden-file test for the HTML output
 - [x] 13. Extract core into a standalone package (receipt-core) with the CLI as a thin wrapper
-- [ ] 14. Scaffold the VS Code extension: package.json, webview panel, command to render current session
+- [x] 14. Scaffold the VS Code extension: package.json, webview panel, command to render current session
 - [ ] 15. Wire the extension to the core package and verify it renders a receipt in VS Code
 - [ ] 16. Write the README: how to run the CLI, how to export, and how to turn it into a VS Code plugin
