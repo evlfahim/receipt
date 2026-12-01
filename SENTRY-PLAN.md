@@ -28,7 +28,7 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 
 ## Steps
 - [x] 1. Scaffold the project: npm init, TypeScript, vitest, and a src/core + src/cli layout
-- [ ] 2. Define the session/receipt data model (prompt, tool calls, files, tests, cost) as a typed JSON schema
+- [x] 2. Define the session/receipt data model (prompt, tool calls, files, tests, cost) as a typed JSON schema
 - [ ] 3. Implement the recorder: CLI command that appends a session entry to local storage (JSONL)
 - [ ] 4. Implement git diff capture: list changed files and a short summary per session
 - [ ] 5. Implement test-runner capture: run tests, parse pass/fail, attach result to the receipt
