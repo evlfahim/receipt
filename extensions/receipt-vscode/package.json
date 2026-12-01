@@ -1,0 +1,39 @@
+{
+  "name": "receipt-vscode",
+  "displayName": "Receipt",
+  "description": "Local-first receipt for AI/agent work: prompt, tool calls, files changed, tests and cost in one exportable page.",
+  "version": "0.1.0",
+  "publisher": "receipt",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:receipt.renderCurrentSession"
+  ],
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "receipt.renderCurrentSession",
+        "title": "Receipt: Render Current Session"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "receipt-core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

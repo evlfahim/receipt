@@ -7,11 +7,15 @@
   "bin": {
     "receipt": "dist/cli/index.js"
   },
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*",
+    "extensions/*"
+  ],
   "scripts": {
-    "build": "npm run build -w receipt-core && tsc",
+    "build": "npm run build -w receipt-core && tsc && npm run build -w receipt-vscode",
     "test": "npm run build -w receipt-core && vitest run",
-    "typecheck": "npm run typecheck -w receipt-core && tsc --noEmit"
+    "typecheck": "npm run typecheck -w receipt-core && tsc --noEmit",
+    "build:ext": "npm run build -w receipt-vscode"
   },
   "license": "MIT",
   "dependencies": {
