@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T06:30:00.000Z",
+  "session": {
+    "id": "sample-session-001",
+    "startedAt": "2026-12-01T06:00:00.000Z",
+    "endedAt": "2026-12-01T06:12:00.000Z",
+    "prompt": "Add a golden-file test for the HTML renderer and a sample fixture session",
+    "summary": "Fixture + golden test added; renderer output is now pinned.",
+    "tags": ["testing", "renderer"],
+    "toolCalls": [
+      {
+        "id": "tc-1",
+        "name": "read_file",
+        "input": { "path": "src/core/render.ts" },
+        "output": "renderHtml(input) { ... }",
+        "startedAt": "2026-12-01T06:01:00.000Z",
+        "endedAt": "2026-12-01T06:01:02.000Z",
+        "durationMs": 2000,
+        "status": "ok"
+      },
+      {
+        "id": "tc-2",
+        "name": "run_tests",
+        "input": { "command": "npm test" },
+        "output": "Test Files  12 passed (12)",
+        "startedAt": "2026-12-01T06:05:00.000Z",
+        "endedAt": "2026-12-01T06:05:08.000Z",
+        "durationMs": 8000,
+        "status": "ok"
+      }
+    ],
+    "files": [
+      { "path": "test/fixtures/sample-session.json", "status": "added", "additions": 40, "deletions": 0 },
+      { "path": "test/golden.test.ts", "status": "added", "additions": 25, "deletions": 0 }
+    ],
+    "tests": [
+      {
+        "command": "npm test",
+        "status": "pass",
+        "passed": 73,
+        "failed": 0,
+        "durationMs": 8100,
+        "output": "Test Files  12 passed (12)\nTests  73 passed (73)"
+      }
+    ],
+    "cost": {
+      "tokensIn": 12400,
+      "tokensOut": 3100,
+      "costUsd": 0.0842,
+      "currency": "USD",
+      "source": "usage"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt — sample-session-001</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; line-height: 1.5; color: #1a1a1a; background: #fafafa; }
+@media (prefers-color-scheme: dark) { body { background: #14161a; color: #e6e6e6; } .card { background: #1e2126; border-color: #2c3038; } pre, code { background: #262a31; } table.files th, table.files td { border-color: #2c3038; } }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: #666; border-bottom: 1px solid #ddd; padding-bottom: .3rem; margin: 2rem 0 .75rem; }
+.meta { color: #666; font-size: .85rem; margin-bottom: 1rem; }
+.card { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 1rem 1.25rem; margin: .75rem 0; }
+.prompt { font-size: 1.05rem; white-space: pre-wrap; }
+.badge { display: inline-block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: .15rem .5rem; border-radius: 999px; margin-left: .5rem; vertical-align: middle; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.err { background: #fee2e2; color: #991b1b; }
+.badge.warn { background: #fef9c3; color: #854d0e; }
+.empty { color: #888; font-style: italic; }
+.tool-list { list-style: none; padding: 0; margin: 0; }
+.tool-list li { border-bottom: 1px solid #eee; padding: .6rem 0; }
+.tool-list li:last-child { border-bottom: none; }
+.tool-head { display: flex; align-items: center; gap: .25rem; }
+.tool-meta { font-size: .8rem; color: #777; margin: .15rem 0; }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; }
+pre.tool-io { background: #f4f4f5; border-radius: 6px; padding: .5rem .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: .35rem 0 0; }
+table.files { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.files th, table.files td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #eee; }
+table.files th { font-size: .75rem; text-transform: uppercase; color: #777; }
+.path { font-family: ui-monospace, monospace; }
+.nums { font-variant-numeric: tabular-nums; color: #555; }
+.file-total { font-size: .85rem; color: #555; }
+.test-block { border: 1px solid #eee; border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; }
+.test-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.tag { background: #e0e7ff; color: #3730a3; font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; }
+.cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; }
+.cost-cell { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .6rem .8rem; }
+@media (prefers-color-scheme: dark) { .cost-cell { background: #1e2126; border-color: #2c3038; } }
+.cost-cell .k { font-size: .72rem; text-transform: uppercase; color: #777; letter-spacing: .05em; }
+.cost-cell .v { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Receipt</h1>
+  <div class="meta">sample-session-001 · 2026-12-01 06:00:00 UTC → 2026-12-01 06:12:00 UTC · 720.0s</div>
+  <div class="tags"><span class="tag">testing</span><span class="tag">renderer</span></div>
+</header>
+
+<section class="card">
+  <h2>Prompt</h2>
+  <p class="prompt">Add a golden-file test for the HTML renderer and a sample fixture session</p>
+  <p class="meta">Fixture + golden test added; renderer output is now pinned.</p>
+</section>
+
+<section>
+  <h2>Cost &amp; tokens</h2>
+  <div class="cost-grid">
+    <div class="cost-cell"><div class="k">Cost</div><div class="v">USD $0.0842</div></div>
+    <div class="cost-cell"><div class="k">Tokens in</div><div class="v">12,400</div></div>
+    <div class="cost-cell"><div class="k">Tokens out</div><div class="v">3,100</div></div>
+    <div class="cost-cell"><div class="k">Source</div><div class="v">usage</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Files changed (2)</h2>
+  <p class="file-total">2 files · +65/−0</p>
+  <table class="files"><thead><tr><th>Status</th><th>Path</th><th>+/−</th></tr></thead><tbody>
+  <tr><td><span class="badge warn">added</span></td><td class="path">test/fixtures/sample-session.json</td><td class="nums">+40/−0</td></tr><tr><td><span class="badge warn">added</span></td><td class="path">test/golden.test.ts</td><td class="nums">+25/−0</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>Tests (1 pass / 0 fail)</h2>
+  
+  <div class="test-block">
+    <div class="test-head"><span class="badge ok">pass</span><code>npm test</code><span class="tool-meta">8.1s</span></div>
+    <div class="tool-meta">passed 73 · failed 0</div>
+    <pre class="tool-io">Test Files  12 passed (12)
+Tests  73 passed (73)</pre>
+  </div>
+</section>
+
+<section>
+  <h2>Tool calls (2)</h2>
+  <ul class="tool-list">
+    <li>
+      <div class="tool-head"><strong>read_file</strong><span class="badge ok">ok</span></div>
+      <div class="tool-meta">2026-12-01 06:01:00 UTC · 2.0s</div>
+      <pre class="tool-io">{
+  &quot;path&quot;: &quot;src/core/render.ts&quot;
+}</pre>
+      <pre class="tool-io out">renderHtml(input) { ... }</pre>
+    </li>
+    <li>
+      <div class="tool-head"><strong>run_tests</strong><span class="badge ok">ok</span></div>
+      <div class="tool-meta">2026-12-01 06:05:00 UTC · 8.0s</div>
+      <pre class="tool-io">{
+  &quot;command&quot;: &quot;npm test&quot;
+}</pre>
+      <pre class="tool-io out">Test Files  12 passed (12)</pre>
+    </li></ul>
+</section>
+
+<footer class="meta">Generated 2026-12-01 06:30:00 UTC · receipt v1</footer>
+</body>
+</html>

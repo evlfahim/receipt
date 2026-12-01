@@ -14,7 +14,7 @@ function fmtTime(iso?: string): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return escapeHtml(iso);
-  return escapeHtml(d.toLocaleString());
+  return escapeHtml(d.toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC'));
 }
 
 function fmtDuration(ms?: number): string {
