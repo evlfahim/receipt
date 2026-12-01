@@ -34,7 +34,7 @@ VS Code extension: thin wrapper that shells out to the CLI (or imports the core 
 - [x] 5. Implement test-runner capture: run tests, parse pass/fail, attach result to the receipt
 - [x] 6. Implement cost/token capture: read token usage or a manual cost entry and store per session
 - [x] 7. Build the HTML renderer: one self-contained page with prompt, tool calls, files, tests, cost
-- [ ] 8. Add Markdown export alongside HTML
+- [x] 8. Add Markdown export alongside HTML
 - [ ] 9. Add a history view: list past receipts and open one
 - [ ] 10. Write CLI commands: record, render, list, export
 - [ ] 11. Add unit tests for the model, recorder, and renderer
